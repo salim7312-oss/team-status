@@ -90,6 +90,31 @@ def main():
                 act = {"opened": "فتح", "closed": "قفل" if not pr.get("merged") else "دمج", "synchronize": "حدّث",
                        "reopened": "أعاد فتح"}.get(p.get("action"), p.get("action"))
                 note(by_branch(repo, (pr.get("head") or {}).get("ref")), when, f"{act} PR #{pr.get('number')}")
+        if not events:  # بعض المستودعات ما ترجع أحداث: نقرأ آخر رفعة لكل فرع بدالها
+            try:
+                branches = [b["name"] for b in get(f"/repos/{OWNER}/{repo}/branches?per_page=100")]
+            except Exception as ex:
+                print(repo, "branches failed:", type(ex).__name__)
+                branches = []
+            for b in branches[:40]:
+                pid = by_branch(repo, b)
+                if not pid or b == "main":
+                    continue
+                try:
+                    c = get(f"/repos/{OWNER}/{repo}/commits/{urllib.request.quote(b, safe='')}")
+                    note(pid, ((c.get("commit") or {}).get("committer") or {}).get("date"), f"رفع على فرع {b}")
+                except Exception as ex:
+                    print(repo, b, "commit failed:", type(ex).__name__)
+        try:
+            recent = get(f"/repos/{OWNER}/{repo}/actions/runs?per_page=15").get("workflow_runs", [])
+        except Exception as ex:
+            print(repo, "recent runs failed:", type(ex).__name__)
+            recent = []
+        for r in recent:
+            name = r.get("name") or ""
+            pid = "layan" if name.startswith("render") else by_branch(repo, r.get("head_branch"))
+            if pid and r.get("status") == "completed":
+                note(pid, r.get("updated_at"), f"خلّص تشغيل {name}")
         try:
             runs = get(f"/repos/{OWNER}/{repo}/actions/runs?status=in_progress&per_page=20").get("workflow_runs", [])
         except Exception as ex:
