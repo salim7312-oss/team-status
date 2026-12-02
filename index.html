@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مكتب الفريق</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادي ومرتّب، مثل لوحة استقبال في مكتب حقيقي.
+   IDEA: مخطط أرضية مكتب، كل موظف على مكتبه.
+   PICTURE: أرضية إيزومترية بمكاتب ولافتات أسماء، تضغط عليها فيفتح ملف الموظف.
+   COLOUR and TYPE: أرضية خشب فاتح، خمسة أقسام بألوان مختلفة، و IBM Plex Sans Arabic.
+   LAYOUT: المخطط فوق، وتحته ملف الموظف المختار، وبعده قائمة الفريق كاملة. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ee,#14161a);--ink:light-dark(#1d1f23,#ece9e4);--mute:light-dark(#6b6f76,#9aa0a8);--card:light-dark(#ffffff,#1d2026);--line:light-dark(#e4dfd6,#2c3038);--floor:light-dark(#e9d7b8,#3a3328);--floor2:light-dark(#dcc6a2,#2f2a22);--wall:light-dark(#f1ede6,#23262c);--a:#d9744a;--b:#1f9e8f;--c:#3d7be0;--own:#7a5cc7}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3.5vw,48px) max(4vw,16px);max-width:1240px;margin:auto}
+h1{font-size:clamp(30px,4.5vw,46px);line-height:1.1;margin:0 0 6px;text-wrap:balance}
+h2{font-size:24px;margin:0 0 12px}
+.sub{color:var(--mute);margin:0}
+.fig{position:relative;margin-top:18px;border-radius:18px;background:var(--wall);border:1px solid var(--line);overflow:hidden}
+.fig{overflow-x:auto}.fig svg{display:block;width:100%;min-width:1120px;height:auto}
+.desk{cursor:pointer}
+.desk:focus{outline:none}
+.desk:focus .tag rect,.desk.on .tag rect{stroke:var(--ink);stroke-width:2}
+.tag text{font:600 15px "IBM Plex Sans Arabic",sans-serif;fill:#1d1f23}
+.tag .t2{font-weight:400;font-size:12px;fill:#55595f}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 0;padding:0;list-style:none;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.panel{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.panel h3{font-size:28px;margin:0;line-height:1.2}
+.role{color:var(--mute);margin:2px 0 12px}
+.pill{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line);margin:0 0 6px 6px}
+.st{font-weight:700}
+dl{margin:0;display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px 12px;font-size:15px}
+dt{color:var(--mute)}dd{margin:0}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;margin-top:14px}
+.go[aria-disabled=true]{opacity:.45;pointer-events:none}
+.teams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.team{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.team h4{margin:0 0 4px;font-size:18px}
+.team p{margin:0 0 10px;color:var(--mute);font-size:14px}
+.team button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:10px;width:100%;padding:10px 0;border-top:1px solid var(--line);min-height:44px;align-items:center}
+.team button:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:6px}
+.team b{font-weight:600}.team small{color:var(--mute);font-size:13px;text-align:left}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:6px}
+.hint{display:none;font-size:13px;color:var(--mute);margin:8px 0 0}@media(max-width:1120px){.hint{display:block}}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:820px){.panel{grid-template-columns:minmax(0,1fr)}.teams{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.pulse{animation:p 2.4s ease-in-out infinite}@keyframes p{50%{opacity:.35}}
+.type{animation:ty .9s ease-in-out infinite;transform-box:fill-box}@keyframes ty{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+.idle{animation:id 5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes id{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg)}}
+.scr{animation:sc 1.6s steps(2) infinite}@keyframes sc{50%{fill:#b6efe7}}
+.desk:nth-child(3n) .type{animation-delay:-.3s}.desk:nth-child(3n+1) .type{animation-delay:-.6s}}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1>مكتب الفريق</h1>
+  <p class="sub">١٥ شخص في خمسة أقسام. اضغط على أي مكتب عشان تشوف شغله ومكانه.</p>
+  <div class="fig"><svg id="floor" viewBox="0 0 1560 1000" role="img" aria-label="مخطط مكتب الفريق"></svg></div>
+  <p class="hint">اسحب المخطط يمين ويسار عشان تشوف كل المكاتب.</p>
+  <ul class="legend" id="legend"></ul>
+</div>
+<div class="band" style="padding-top:0">
+  <div class="panel" id="panel" aria-live="polite"></div>
+</div>
+<div class="band" style="padding-top:0">
+  <h2>الفريق كامل</h2>
+  <div class="teams" id="teams"></div>
+  <p class="note">الحالة محدّثة ٢ ديسمبر ٢٠٢٦ الساعة ١٢:٥٠ ظهراً. تتحدّث مرة باليوم مع المصفوفة.</p>
+</div>
+<script>
+{
+const ZONES={a:{name:'الإدارة',where:'سليم وراشد',hex:'#7a5cc7',room:[0.3,0.3,3.6,5.6],ly:5.3},b:{name:'التقنية · بناء المنصة',where:'Claude Code و Codex و ChatGPT',hex:'#d9744a',room:[0.3,6.3,6.8,14.7],ly:14},r:{name:'البحث',where:'ChatGPT',hex:'#1f9e8f',room:[4.3,0.3,6.8,5.6]},m:{name:'خط إنتاج حرفة · مخططات وريندر',where:'Claude Code و Blender و Nano Banana',hex:'#c0892b',room:[7.5,0.3,10.8,14.7],ly:4.6},c:{name:'استوديو حرفة · تسويق وتصميم',where:'ChatGPT وبرامج التصميم',hex:'#3d7be0',room:[11.5,0.3,16.2,14.7],ly:12.6}};
+const ST={work:['يشتغل','#2f9e5b'],wait:['جاهز','#d6a21e'],soon:['يبدأ الخميس','#8a8f98'],next:['ينتظر دوره','#8a8f98'],res:['احتياط','#a7abb2'],off:['ما بدأ','#b5463a']};
+const P=[
+ {id:'saleem',n:'سليم',r:'المالك والمدير العام',z:'a',x:1.9,y:1.5,s:'work',tools:'—',does:'يعتمد الخطط والمواكب واللقطات، ويقرر الصرف، ويسوي الحسابات والمفاتيح.',now:'—',link:'',linkT:''},
+ {id:'rashed',n:'راشد',r:'مدير التقنية',z:'a',x:1.9,y:4.3,s:'work',tools:'محادثة Claude (هذي)',does:'يكتب المهام، ويحجز أرقام الترحيلات، ويراجع ويدمج، ويرسم المواكب، ويدير المصفوفة والأرشيف وخط إنتاج حرفة.',now:'تنسيق دمج قالب العهد #39 وأداة db-apply، وتأسيس خط إنتاج حرفة.',link:'',linkT:'أنت فيها الحين'},
+ {id:'fahd',n:'فهد',r:'مهندس النواة',z:'b',x:1.9,y:7.5,s:'work',tools:'Claude Code',does:'النواة وقاعدة البيانات والترحيلات على التجربة (عن طريق GitHub Actions)، وكل شي ما له مالك ثاني.',now:'Vercel صار Pro. يعيد الفحوصات ويدمج #63 (متجر حرفة) و #64 (@claude من GitHub)، وبعدها ينشئ متجر حرفة.',link:'https://claude.ai/code',linkT:'افتح Claude Code'},
+ {id:'khalid',n:'خالد',r:'مطوّر القوالب',z:'b',x:1.9,y:10.3,s:'work',tools:'Codex (على الكمبيوتر)',does:'قالب العهد، والمراجعة الأولى لكل PR من فهد قبل راشد.',now:'يكتب خطة الجزء الأول من شحن العهدة (ترحيل 0039) في صندوقه #60.',link:'https://chatgpt.com/codex',linkT:'افتح Codex'},
+ {id:'sara',n:'سارة',r:'مصممة المنتج',z:'b',x:1.9,y:13.1,s:'off',tools:'محادثة Claude ثانية',does:'المواكب بس، على مقاسين: جوال 390 وكمبيوتر 1280.',now:'ما بدأت. المواكب حالياً عند راشد.',link:'',linkT:'ما انفتحت محادثتها'},
+ {id:'dot',n:'دوت',r:'مسؤول الجودة',z:'b',x:5.3,y:7.5,s:'wait',tools:'وكيل المتصفح في ChatGPT',does:'يفحص صفحات التجربة مقابل المواكب.',now:'جولة يومية الساعة 10 صباحاً على الكمبيوتر.',link:'https://chatgpt.com',linkT:'افتح ChatGPT'},
+ {id:'reem',n:'ريم',r:'باحثة السوق',z:'r',x:5.4,y:3,s:'wait',tools:'ChatGPT، مساحة store-platform · الفريق',does:'بحث بمصادر بس، بدون توصيات. ورصد المنافسين أسبوعياً لما ينعتمد.',now:'تنتظر موافقة سليم على رصد المنافسين الأسبوعي.',link:'https://chatgpt.com/spaces/page_space_3a8a98db4fb481919f5ec93f77ee2a63',linkT:'افتح مساحة الفريق'},
+ {id:'majed',n:'ماجد',r:'مُعِدّ المخططات',z:'m',x:9.1,y:2.2,s:'work',tools:'Claude Code (مستودع harfa-studio)، و Python و Blender',does:'ينظّف مخططات أوتوكاد ويبقي الثابت، ويرفعها 3D، ويطلع لقطات طينية بزوايا الكاميرا المطلوبة.',now:'الكتل اعتمدها سليم (لقطات المدخل الأربع). ينتظر المهمة الجاية.',link:'https://claude.ai/code',linkT:'افتح Claude Code'},
+ {id:'layan',n:'ليان',r:'مصممة الريندر',z:'m',x:9.1,y:7.4,s:'work',tools:'Nano Banana عن طريق OpenRouter، و GitHub Actions',does:'تاخذ لقطات ماجد الطينية والمود بورد، وتطلع الصور النهائية بالخامات والأثاث والإضاءة.',now:'تشتغل على مخبز آدم: تلبيس اللقطات من الصورة المرجعية (الكاونتر والدهانات صارت مثل المرجع). الجاي: لقطة المدخل بدون مرجع.',link:'',linkT:''},
+ {id:'yousef',n:'يوسف',r:'مُنمذج الـ 3D',z:'m',x:9.1,y:12.6,s:'res',tools:'Blender',does:'أثاث 3D دقيق ونماذج معقدة لما يحتاجها الخط.',now:'احتياط. ما يشتغل إلا بطلب من راشد.',link:'',linkT:'احتياط'},
+ {id:'noura',n:'نورة',r:'مصممة الجرافيك',z:'c',x:12.8,y:1.8,s:'soon',tools:'Illustrator و Canva، من Codex على الكمبيوتر',does:'البروفايلات والهوية والإعلانات والمطبوعات. والكتابة العربية طبقة نص منفصلة.',now:'تنتظر دليل الهوية لكل شركة.',link:'',linkT:'تنفتح الخميس'},
+ {id:'lama',n:'لمى',r:'صانعة المحتوى',z:'c',x:12.8,y:6.6,s:'soon',tools:'ChatGPT و Firefly و Nano Banana',does:'الأفكار والسيناريو والفيديو القصير والصور، وتسلّمها جاهزة لجود.',now:'—',link:'',linkT:'تنفتح الخميس'},
+ {id:'jood',n:'جود',r:'مسؤولة السوشيال',z:'c',x:12.8,y:11.4,s:'soon',tools:'ChatGPT و Buffer، وسناب يدوي',does:'جدولة النشر على سناب وتيك توك وإنستقرام وإكس، والرد على التعليقات.',now:'—',link:'',linkT:'تنفتح الخميس'},
+ {id:'maha',n:'مها',r:'الميديا باير',z:'c',x:15.2,y:4.2,s:'soon',tools:'Meta Advantage+ و TikTok Smart+ و Snap',does:'تخطيط الحملات وتوزيع الميزانية والقياس. أي صرف يحتاج موافقة سليم.',now:'—',link:'',linkT:'تنفتح الخميس'},
+ {id:'salma',n:'سلمى',r:'مسؤولة الظهور',z:'c',x:15.2,y:9,s:'soon',tools:'Search Console و Google Business Profile و OtterlyAI',does:'الظهور في قوقل، وخرائط قوقل لحرفة ومساحة العمل، وإجابات الذكاء الاصطناعي.',now:'—',link:'',linkT:'تنفتح الخميس'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S=50,OX=800,OY=120;
+const iso=(x,y)=>[OX+(y-x)*S*0.866,OY+(x+y)*S*0.5];
+const poly=pts=>pts.map(p=>p.join(',')).join(' ');
+function rug(x0,y0,x1,y1,c){const a=iso(x0,y0),b=iso(x1,y0),d=iso(x1,y1),e=iso(x0,y1);return `<polygon points="${poly([a,b,d,e])}" fill="${c}" opacity=".32"/>`}
+function desk(p){
+ const c=ZONES[p.z].hex,[cx,cy]=iso(p.x,p.y),w=38,h=22;
+ const top=[[cx,cy-h*.5],[cx+w,cy],[cx,cy+h*.5],[cx-w,cy]];
+ const left=[[cx-w,cy],[cx,cy+h*.5],[cx,cy+h*.5+16],[cx-w,cy+16]];
+ const right=[[cx+w,cy],[cx,cy+h*.5],[cx,cy+h*.5+16],[cx+w,cy+16]];
+ const st=ST[p.s],tw=Math.max(p.n.length*15,p.r.length*8.6)+44;
+ return `<g class="desk" tabindex="0" role="button" aria-label="${esc(p.n+' · '+p.r)}" data-id="${p.id}">
+ <ellipse cx="${cx}" cy="${cy+30}" rx="${w+6}" ry="${h*.55}" fill="#000" opacity=".08"/>
+ <polygon points="${poly(left)}" fill="#c9c4bb"/><polygon points="${poly(right)}" fill="#b3ada3"/>
+ <polygon points="${poly(top)}" fill="#f4f1ec"/>
+ <rect x="${cx-12}" y="${cy-30}" width="24" height="18" rx="3" fill="#2a2d33"/><rect x="${cx-2}" y="${cy-12}" width="4" height="6" fill="#2a2d33"/>
+ <rect x="${cx-10}" y="${cy-28}" width="20" height="13" rx="2" fill="#7fd1c7" class="${p.s==='work'?'scr':''}" opacity="${p.s==='work'?1:.15}"/>
+ ${(p.s==='soon'||p.s==='off'||p.s==='next'||p.s==='res')?`<rect x="${cx+12}" y="${cy-6}" width="16" height="14" rx="3" fill="#8f949c" opacity=".6"/>`:`<g class="${p.s==='work'?'type':'idle'}"><circle cx="${cx+20}" cy="${cy+2}" r="10" fill="${c}"/><circle cx="${cx+20}" cy="${cy-12}" r="6" fill="#e8c9a8"/></g>`}
+ <g class="tag" transform="translate(${cx},${cy-60})">
+  <rect x="${-tw/2}" y="-21" width="${tw}" height="42" rx="12" fill="#fff" stroke="${c}" stroke-width="1.5"/>
+  <circle cx="${tw/2-14}" cy="-6" r="5" fill="${st[1]}" ${p.s==='work'?'class="pulse"':''}/>
+  <text x="${tw/2-26}" y="-1" text-anchor="start">${esc(p.n)}</text>
+  <text class="t2" x="${tw/2-26}" y="15" text-anchor="start">${esc(p.r)}</text>
+ </g></g>`;
+}
+function draw(){
+ const f=document.getElementById('floor'),X=16.5,Y=15;
+ const A=iso(0,0),B=iso(X,0),C=iso(X,Y),D=iso(0,Y);
+ let g=`<polygon points="${poly([A,B,C,D])}" fill="var(--floor)"/>`;
+ for(let i=.5;i<Y;i+=.5){const p=iso(0,i),q=iso(X,i);g+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="var(--floor2)" stroke-width="1"/>`}
+ const W1=iso(0,0),W2=iso(0,Y);g+=`<polygon points="${poly([[W1[0],W1[1]-90],[W2[0],W2[1]-90],W2,W1])}" fill="var(--wall)" stroke="var(--line)"/>`;
+ for(let i=0;i<7;i++){const p=iso(0,.8+i*2.05),q=iso(0,2+i*2.05);g+=`<polygon points="${poly([[p[0],p[1]-74],[q[0],q[1]-74],[q[0],q[1]-24],[p[0],p[1]-24]])}" fill="#bcd6e8" opacity=".8"/>`}
+ const V1=iso(X,0);g+=`<polygon points="${poly([[W1[0],W1[1]-90],[V1[0],V1[1]-90],V1,W1])}" fill="var(--wall)" stroke="var(--line)" opacity=".85"/>`;
+ for(const [k,z] of Object.entries(ZONES)){const [x0,y0,x1,y1]=z.room,a=iso(x0,y0),b=iso(x1,y0),d=iso(x1,y1),e=iso(x0,y1);
+  g+=`<polygon points="${poly([a,b,d,e])}" fill="${z.hex}" fill-opacity=".2" stroke="${z.hex}" stroke-width="2" stroke-opacity=".7"/>`;
+  }
+ const m1=iso(9.1,2.2),m2=iso(9.1,7.4);g+=`<line x1="${m1[0]+26}" y1="${m1[1]+14}" x2="${m2[0]-26}" y2="${m2[1]-14}" stroke="#c0892b" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#ar)"/>`;
+ for(const [px,py] of [[5.4,9.9],[3.9,14.2],[13.6,14.3]]){const pl=iso(px,py);g+=`<ellipse cx="${pl[0]}" cy="${pl[1]+8}" rx="18" ry="8" fill="#000" opacity=".1"/><rect x="${pl[0]-11}" y="${pl[1]-14}" width="22" height="20" rx="4" fill="#d8d2c8"/><circle cx="${pl[0]}" cy="${pl[1]-30}" r="18" fill="#5c9a5a"/>`}
+ g=`<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0892b"/></marker></defs>`+g;
+ g+=P.slice().sort((p,q)=>(p.x+p.y)-(q.x+q.y)).map(desk).join('');
+ for(const z of Object.values(ZONES)){const [x0,y0,x1,y1]=z.room,lp=iso(x1-.35,z.ly??(y0+y1)/2),tw=z.name.length*8.2+26;
+  g+=`<g transform="translate(${lp[0]},${lp[1]+4})"><rect x="${-tw/2}" y="-13" width="${tw}" height="26" rx="13" fill="${z.hex}"/><text text-anchor="middle" y="5" font-size="13.5" font-weight="700" fill="#fff">${esc(z.name)}</text></g>`}
+ f.innerHTML=g;
+}
+function show(id,scroll){
+ const p=P.find(q=>q.id===id);if(!p)return;
+ document.querySelectorAll('.desk').forEach(d=>d.classList.toggle('on',d.dataset.id===id));
+ const z=ZONES[p.z],st=ST[p.s];
+ document.getElementById('panel').innerHTML=`<div>
+  <h3>${esc(p.n)}</h3><p class="role">${esc(p.r)}</p>
+  <span class="pill">${esc(z.name)}</span><span class="pill">${esc(z.where)}</span>
+  <p><span class="dot" style="background:${st[1]}"></span><span class="st">${esc(st[0])}</span></p>
+  ${p.link?`<a class="go" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkT)}</a>`:(p.linkT?`<span class="go" aria-disabled="true">${esc(p.linkT)}</span>`:'')}
+ </div><dl><dt>شغله</dt><dd>${esc(p.does)}</dd><dt>الحين</dt><dd>${esc(p.now)}</dd><dt>أدواته</dt><dd>${esc(p.tools)}</dd></dl>`;
+ if(scroll)document.getElementById('panel').scrollIntoView({behavior:'smooth',block:'nearest'});
+ try{localStorage.setItem('office-sel',id)}catch(e){}
+}
+function teams(){
+ document.getElementById('teams').innerHTML=Object.entries(ZONES).map(([k,z])=>`<div class="team" style="border-top:4px solid ${z.hex}"><h4>${esc(z.name)}</h4><p>${esc(z.where)} · ${P.filter(p=>p.z===k).length} أشخاص</p>${P.filter(p=>p.z===k).map(p=>`<button data-id="${p.id}"><span><span class="dot" style="background:${ST[p.s][1]}"></span><b>${esc(p.n)}</b> · ${esc(p.r)}</span><small>${esc(ST[p.s][0])}</small></button>`).join('')}</div>`).join('');
+ document.getElementById('legend').innerHTML=Object.values(ZONES).map(z=>`<li><i style="background:${z.hex}"></i>${esc(z.name)}</li>`).join('')+Object.values(ST).map(s=>`<li><i style="background:${s[1]};border-radius:50%"></i>${esc(s[0])}</li>`).join('');
+}
+draw();teams();
+{const f=document.querySelector('.fig');const c=()=>{f.scrollLeft=(getComputedStyle(f).direction==='rtl'?-1:1)*(f.scrollWidth-f.clientWidth)/2};c();addEventListener('resize',c)}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-id]');if(t)show(t.dataset.id,true)});
+document.getElementById('floor').addEventListener('keydown',e=>{const t=e.target.closest('.desk');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(t.dataset.id,true)}});
+let first='rashed';try{first=localStorage.getItem('office-sel')||first}catch(e){}
+show(first,false);
+ST.idle=['واقف','#c2843a'];
+for(const p of P)p.now0=p.now;
+const ago=ms=>{const m=Math.round(ms/60000);if(m<1)return'الحين';if(m<60)return'قبل '+m+' دقيقة';const h=Math.round(m/60);if(h<24)return'قبل '+h+' ساعة';return'قبل '+Math.round(h/24)+' يوم'};
+const liveEl=document.createElement('p');liveEl.id='live';liveEl.style.cssText='margin:6px 0 0;font-size:13px;opacity:.75';document.getElementById('legend').after(liveEl);
+async function live(){
+ try{
+  const r=await fetch('status.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;
+  const d=await r.json(),now=Date.now();
+  for(const p of P){
+   const x=d.people&&d.people[p.id];if(!x||!x.last)continue;
+   const t=Date.parse(x.last);if(isNaN(t))continue;
+   p.s=(x.running||now-t<30*60000)?'work':'idle';
+   p.now='آخر نشاط: '+String(x.what||'')+' ('+ago(now-t)+')'+(p.now0&&p.now0!=='—'?' — '+p.now0:'');
+  }
+  const sel=(document.querySelector('.desk.on')||{}).dataset;
+  draw();teams();show((sel&&sel.id)||first,false);
+  const u=Date.parse(d.updated);liveEl.textContent='الحالة تلقائية من GitHub. آخر تحديث: '+(isNaN(u)?'—':ago(now-u))+'. أخضر = نشاط في آخر 30 دقيقة.';
+ }catch(e){liveEl.textContent='الحالة التلقائية ما وصلت، المعروض آخر حالة مكتوبة.'}
+}
+live();setInterval(live,120000);
+}
+</script>
+</body>
+</html>
