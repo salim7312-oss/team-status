@@ -17,7 +17,8 @@ from datetime import datetime, timezone
 OWNER = "salim7312-oss"
 REPOS = ["store-platform", "harfa-studio"]
 TOKEN = os.environ.get("STATUS_TOKEN", "").strip()
-NAMES = {"فهد": "fahd", "خالد": "khalid", "دوت": "dot", "ريم": "reem", "راشد": "rashed", "ماجد": "majed", "ليان": "layan"}
+NAMES = {"فهد": "fahd", "خالد": "khalid", "دوت": "dot", "ريم": "reem", "راشد": "rashed", "ماجد": "majed", "ليان": "layan", "سارة": "sara", "يوسف": "yousef"}
+LABELS = {"فهد": "fahd", "ماجد": "majed", "سارة": "sara", "ليان": "layan", "خالد": "khalid"}
 
 
 def get(path):
@@ -125,6 +126,43 @@ def main():
             pid = "layan" if name.startswith("render") else by_branch(repo, r.get("head_branch")) or "fahd"
             running.append(pid)
             note(pid, r.get("run_started_at") or r.get("created_at"), f"يشغّل {name}")
+
+    # صناديق الفريق: Issue مفتوحة عليها وسم موظف. آخر تعليق منه = خلّص وينتظر، غير كذا = يشتغل (لو النشاط قريب)
+    state = {}
+    nowdt = datetime.now(timezone.utc)
+    for repo in REPOS:
+        try:
+            issues = get(f"/repos/{OWNER}/{repo}/issues?state=open&per_page=50")
+        except Exception as ex:
+            print(repo, "issues failed:", type(ex).__name__)
+            issues = []
+        for it in issues:
+            if it.get("pull_request"):
+                continue
+            for lb in it.get("labels") or []:
+                pid = LABELS.get(lb.get("name"))
+                if not pid:
+                    continue
+                try:
+                    cs = get(f"/repos/{OWNER}/{repo}/issues/{it['number']}/comments?per_page=100")
+                except Exception:
+                    cs = []
+                last = cs[-1] if cs else None
+                mine = bool(last and by_text(last.get("body"), (last.get("user") or {}).get("login")) == pid)
+                when = (last or it).get("updated_at") or it.get("updated_at")
+                age = (nowdt - datetime.fromisoformat(when.replace("Z", "+00:00"))).total_seconds() / 60
+                st = "wait" if mine else ("work" if age < 90 else None)
+                if st and state.get(pid) != "work":
+                    state[pid] = st
+                    note(pid, when, f"خلّص مهمة #{it['number']}، ينتظر الرد" if st == "wait" else f"يشتغل على مهمة #{it['number']}")
+    for pid in set(running):
+        state[pid] = "work"
+    for pid, st in state.items():
+        people.setdefault(pid, {"last": nowdt.strftime("%Y-%m-%dT%H:%M:%SZ"), "what": ""})["state"] = st
+    if any(v == "wait" for v in state.values()):
+        people.setdefault("saleem", {"last": nowdt.strftime("%Y-%m-%dT%H:%M:%SZ"), "what": "عنده قرارات تنتظره"})["state"] = "wait"
+    if any(v == "work" for v in state.values()):
+        people.setdefault("rashed", {"last": nowdt.strftime("%Y-%m-%dT%H:%M:%SZ"), "what": "يتابع الفريق"})["state"] = "work"
 
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     for pid in set(running):
