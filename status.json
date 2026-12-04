@@ -1,15 +1,15 @@
 {
  "people": {
   "fahd": {
-   "last": "2026-12-04T15:46:35Z",
+   "last": "2026-12-04T23:11:02Z",
    "running": true,
    "state": "work",
-   "what": "خلّص تشغيل preview-staff"
+   "what": "كتب في #196"
   },
   "khalid": {
-   "last": "2026-12-04T15:05:24Z",
-   "state": "wait",
-   "what": "كتب في #165"
+   "last": "2026-12-04T22:54:53Z",
+   "state": "work",
+   "what": "كتب في #194"
   },
   "layan": {
    "last": "2026-12-03T12:35:21Z",
@@ -20,15 +20,15 @@
    "what": "كتب في #3"
   },
   "rashed": {
-   "last": "2026-12-03T13:56:09Z",
+   "last": "2026-12-03T18:20:32Z",
    "state": "work",
-   "what": "كتب في #3"
+   "what": "رفع على فرع yousef-corona-11"
   },
-  "saleem": {
-   "last": "2026-12-04T16:05:29Z",
-   "state": "wait",
-   "what": "عنده قرارات تنتظره"
+  "sara": {
+   "last": "2026-12-04T23:10:24Z",
+   "state": "work",
+   "what": "كتب في #195"
   }
  },
- "updated": "2026-12-04T16:05:39Z"
+ "updated": "2026-12-04T23:12:31Z"
 }
