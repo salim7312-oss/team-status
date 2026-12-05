@@ -1,14 +1,19 @@
 {
  "people": {
+  "dot": {
+   "last": "2026-12-05T11:29:40Z",
+   "what": "كتب في #65"
+  },
   "fahd": {
-   "last": "2026-12-05T00:43:38Z",
-   "state": "wait",
-   "what": "خلّص تشغيل performance-budget"
+   "last": "2026-12-05T13:30:21Z",
+   "running": true,
+   "state": "work",
+   "what": "يشغّل performance-budget"
   },
   "khalid": {
-   "last": "2026-12-05T00:34:17Z",
+   "last": "2026-12-05T13:28:05Z",
    "state": "wait",
-   "what": "كتب في #208"
+   "what": "كتب في #253"
   },
   "layan": {
    "last": "2026-12-03T12:35:21Z",
@@ -19,19 +24,20 @@
    "what": "كتب في #3"
   },
   "rashed": {
-   "last": "2026-12-03T18:20:32Z",
-   "what": "رفع على فرع yousef-corona-11"
+   "last": "2026-12-05T12:51:24Z",
+   "state": "work",
+   "what": "كتب في #239"
   },
   "saleem": {
-   "last": "2026-12-05T04:22:53Z",
+   "last": "2026-12-05T13:33:26Z",
    "state": "wait",
    "what": "عنده قرارات تنتظره"
   },
   "sara": {
    "last": "2026-12-04T23:28:22Z",
    "state": "wait",
-   "what": "كتب في #197"
+   "what": "خلّص مهمة #197، ينتظر الرد"
   }
  },
- "updated": "2026-12-05T04:23:11Z"
+ "updated": "2026-12-05T13:33:40Z"
 }
