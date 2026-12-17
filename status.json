@@ -1,18 +1,15 @@
 {
  "people": {
-  "dot": {
-   "last": "2026-12-17T07:08:08Z",
-   "what": "كتب في #65"
-  },
   "fahd": {
-   "last": "2026-12-17T09:41:41Z",
-   "state": "wait",
-   "what": "merged PR #384"
+   "last": "2026-12-17T18:15:36Z",
+   "running": true,
+   "state": "work",
+   "what": "يشغّل merge-ready"
   },
   "khalid": {
-   "last": "2026-12-17T07:43:23Z",
-   "state": "wait",
-   "what": "كتب في #387"
+   "last": "2026-12-17T18:09:56Z",
+   "state": "work",
+   "what": "كتب في #397"
   },
   "layan": {
    "last": "2026-12-03T12:35:21Z",
@@ -23,19 +20,15 @@
    "what": "رفع على فرع majed-furnish-10"
   },
   "rashed": {
-   "last": "2026-12-17T07:27:16Z",
-   "what": "كتب في #383"
-  },
-  "saleem": {
-   "last": "2026-12-17T12:58:54Z",
-   "state": "wait",
-   "what": "عنده قرارات تنتظره"
+   "last": "2026-12-17T17:51:49Z",
+   "state": "work",
+   "what": "كتب في #396"
   },
   "sara": {
-   "last": "2026-12-16T22:25:25Z",
-   "state": "wait",
-   "what": "كتب في #379"
+   "last": "2026-12-17T17:57:49Z",
+   "state": "work",
+   "what": "يشتغل على مهمة #396"
   }
  },
- "updated": "2026-12-17T12:59:08Z"
+ "updated": "2026-12-17T18:17:02Z"
 }
