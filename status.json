@@ -1,16 +1,14 @@
 {
  "people": {
   "fahd": {
-   "last": "2026-12-19T19:57:52Z",
-   "running": true,
-   "state": "work",
-   "what": "يشتغل على مهمة #426"
+   "last": "2026-12-19T22:15:59Z",
+   "state": "wait",
+   "what": "خلّص تشغيل office-install-supabase"
   },
   "khalid": {
-   "last": "2026-12-19T19:19:46Z",
-   "running": true,
-   "state": "work",
-   "what": "كتب في #428"
+   "last": "2026-12-19T21:13:31Z",
+   "state": "wait",
+   "what": "كتب في #429"
   },
   "layan": {
    "last": "2026-12-03T12:35:21Z",
@@ -22,11 +20,10 @@
   },
   "rashed": {
    "last": "2026-12-19T19:19:54Z",
-   "state": "work",
    "what": "كتب في #426"
   },
   "saleem": {
-   "last": "2026-12-19T20:23:17Z",
+   "last": "2026-12-19T23:18:57Z",
    "state": "wait",
    "what": "عنده قرارات تنتظره"
   },
@@ -36,5 +33,5 @@
    "what": "خلّص مهمة #349، ينتظر الرد"
   }
  },
- "updated": "2026-12-19T20:23:31Z"
+ "updated": "2026-12-19T23:19:08Z"
 }
