@@ -5,15 +5,14 @@
    "what": "كتب في #65"
   },
   "fahd": {
-   "last": "2026-12-21T14:28:18Z",
-   "running": true,
-   "state": "work",
-   "what": "يشغّل e2e-run"
+   "last": "2026-12-21T21:37:30Z",
+   "state": "wait",
+   "what": "merged PR #441"
   },
   "khalid": {
-   "last": "2026-12-21T10:44:48Z",
+   "last": "2026-12-21T19:56:15Z",
    "state": "wait",
-   "what": "كتب في #455"
+   "what": "merged PR #427"
   },
   "layan": {
    "last": "2026-12-03T12:35:21Z",
@@ -25,14 +24,17 @@
   },
   "rashed": {
    "last": "2026-12-21T14:11:06Z",
-   "state": "work",
    "what": "كتب في #438"
   },
   "saleem": {
-   "last": "2026-12-21T15:00:22Z",
+   "last": "2026-12-21T22:29:12Z",
    "state": "wait",
    "what": "عنده قرارات تنتظره"
+  },
+  "sara": {
+   "last": "2026-12-21T16:53:49Z",
+   "what": "كتب في #457"
   }
  },
- "updated": "2026-12-21T15:00:36Z"
+ "updated": "2026-12-21T22:29:22Z"
 }
