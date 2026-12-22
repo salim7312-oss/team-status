@@ -1,15 +1,14 @@
 {
  "people": {
   "fahd": {
-   "last": "2026-12-22T10:31:46Z",
-   "running": true,
-   "state": "work",
-   "what": "كتب في #478"
+   "last": "2026-12-22T17:16:44Z",
+   "state": "wait",
+   "what": "خلّص تشغيل db-tests"
   },
   "khalid": {
-   "last": "2026-12-22T10:35:48Z",
-   "state": "work",
-   "what": "كتب في #479"
+   "last": "2026-12-22T17:34:52Z",
+   "state": "wait",
+   "what": "labeled PR #487"
   },
   "layan": {
    "last": "2026-12-03T12:35:21Z",
@@ -20,10 +19,18 @@
    "what": "رفع على فرع majed-furnish-10"
   },
   "rashed": {
-   "last": "2026-12-22T10:25:40Z",
-   "state": "work",
-   "what": "كتب في #476"
+   "last": "2026-12-22T17:04:10Z",
+   "what": "كتب في #472"
+  },
+  "saleem": {
+   "last": "2026-12-22T17:40:49Z",
+   "state": "wait",
+   "what": "عنده قرارات تنتظره"
+  },
+  "sara": {
+   "last": "2026-12-22T11:36:00Z",
+   "what": "كتب في #481"
   }
  },
- "updated": "2026-12-22T10:39:28Z"
+ "updated": "2026-12-22T17:41:02Z"
 }
