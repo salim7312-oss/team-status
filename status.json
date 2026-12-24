@@ -1,10 +1,9 @@
 {
  "people": {
   "fahd": {
-   "last": "2026-12-23T21:19:01Z",
-   "running": true,
-   "state": "work",
-   "what": "يشغّل e2e-run"
+   "last": "2026-12-23T22:49:24Z",
+   "state": "wait",
+   "what": "merged PR #528"
   },
   "khalid": {
    "last": "2026-12-23T21:18:19Z",
@@ -21,14 +20,13 @@
   },
   "rashed": {
    "last": "2026-12-23T21:15:50Z",
-   "state": "work",
    "what": "كتب في #519"
   },
   "saleem": {
-   "last": "2026-12-23T21:34:27Z",
+   "last": "2026-12-24T01:53:49Z",
    "state": "wait",
    "what": "عنده قرارات تنتظره"
   }
  },
- "updated": "2026-12-23T21:34:41Z"
+ "updated": "2026-12-24T01:54:04Z"
 }
