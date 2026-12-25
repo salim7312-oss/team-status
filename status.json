@@ -5,14 +5,15 @@
    "what": "كتب في #65"
   },
   "fahd": {
-   "last": "2026-12-25T07:25:40Z",
-   "state": "wait",
-   "what": "labeled PR #548"
+   "last": "2026-12-25T14:58:34Z",
+   "running": true,
+   "state": "work",
+   "what": "خلّص تشغيل merge-on-label"
   },
   "khalid": {
-   "last": "2026-12-25T07:17:04Z",
+   "last": "2026-12-25T14:58:25Z",
    "state": "wait",
-   "what": "كتب في #548"
+   "what": "كتب في #555"
   },
   "layan": {
    "last": "2026-12-03T12:35:21Z",
@@ -23,11 +24,12 @@
    "what": "رفع على فرع majed-furnish-10"
   },
   "rashed": {
-   "last": "2026-12-24T22:05:36Z",
-   "what": "كتب في #543"
+   "last": "2026-12-22T11:22:35Z",
+   "state": "work",
+   "what": "رفع على فرع claude/tender-gates-htmqfo"
   },
   "saleem": {
-   "last": "2026-12-25T07:38:10Z",
+   "last": "2026-12-25T15:11:12Z",
    "state": "wait",
    "what": "عنده قرارات تنتظره"
   },
@@ -37,5 +39,5 @@
    "what": "خلّص مهمة #256، ينتظر الرد"
   }
  },
- "updated": "2026-12-25T07:38:23Z"
+ "updated": "2026-12-25T15:11:21Z"
 }
