@@ -5,15 +5,15 @@
    "what": "كتب في #65"
   },
   "fahd": {
-   "last": "2026-12-26T13:37:55Z",
+   "last": "2026-12-26T18:20:57Z",
    "running": true,
    "state": "work",
-   "what": "يشغّل performance-budget"
+   "what": "يشغّل office-watcher"
   },
   "khalid": {
-   "last": "2026-12-26T11:52:33Z",
+   "last": "2026-12-26T16:42:00Z",
    "state": "wait",
-   "what": "كتب في #565"
+   "what": "كتب في #570"
   },
   "layan": {
    "last": "2026-12-03T12:35:21Z",
@@ -29,7 +29,7 @@
    "what": "رفع على فرع claude/tender-gates-htmqfo"
   },
   "saleem": {
-   "last": "2026-12-26T13:38:49Z",
+   "last": "2026-12-26T18:22:01Z",
    "state": "wait",
    "what": "عنده قرارات تنتظره"
   },
@@ -39,5 +39,5 @@
    "what": "خلّص مهمة #256، ينتظر الرد"
   }
  },
- "updated": "2026-12-26T13:38:58Z"
+ "updated": "2026-12-26T18:22:09Z"
 }
