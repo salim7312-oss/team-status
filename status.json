@@ -1,19 +1,19 @@
 {
  "people": {
   "dot": {
-   "last": "2026-12-27T07:05:35Z",
+   "last": "2026-12-27T13:58:55Z",
    "what": "كتب في #65"
   },
   "fahd": {
-   "last": "2026-12-27T07:36:33Z",
+   "last": "2026-12-27T14:46:28Z",
    "running": true,
    "state": "work",
-   "what": "يشغّل office-watcher"
+   "what": "يشغّل agent-paths"
   },
   "khalid": {
-   "last": "2026-12-26T16:42:00Z",
+   "last": "2026-12-27T12:19:55Z",
    "state": "wait",
-   "what": "كتب في #570"
+   "what": "كتب في #574"
   },
   "layan": {
    "last": "2026-12-03T12:35:21Z",
@@ -29,7 +29,7 @@
    "what": "رفع على فرع claude/tender-gates-htmqfo"
   },
   "saleem": {
-   "last": "2026-12-27T07:38:43Z",
+   "last": "2026-12-27T14:47:43Z",
    "state": "wait",
    "what": "عنده قرارات تنتظره"
   },
@@ -39,5 +39,5 @@
    "what": "خلّص مهمة #256، ينتظر الرد"
   }
  },
- "updated": "2026-12-27T07:38:50Z"
+ "updated": "2026-12-27T14:47:50Z"
 }
