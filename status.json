@@ -1,19 +1,18 @@
 {
  "people": {
   "dot": {
-   "last": "2026-12-28T07:05:48Z",
+   "last": "2026-12-28T18:55:23Z",
    "what": "كتب في #65"
   },
   "fahd": {
-   "last": "2026-12-28T10:11:09Z",
-   "running": true,
-   "state": "work",
-   "what": "يشغّل office-watcher"
+   "last": "2026-12-28T18:49:27Z",
+   "state": "wait",
+   "what": "فتح PR #592"
   },
   "khalid": {
-   "last": "2026-12-28T07:31:47Z",
+   "last": "2026-12-28T19:14:58Z",
    "state": "wait",
-   "what": "كتب في #588"
+   "what": "خلّص تشغيل e2e-run"
   },
   "layan": {
    "last": "2026-12-03T12:35:21Z",
@@ -25,11 +24,10 @@
   },
   "rashed": {
    "last": "2026-12-22T11:22:35Z",
-   "state": "work",
    "what": "رفع على فرع claude/tender-gates-htmqfo"
   },
   "saleem": {
-   "last": "2026-12-28T10:14:59Z",
+   "last": "2026-12-28T20:54:34Z",
    "state": "wait",
    "what": "عنده قرارات تنتظره"
   },
@@ -39,5 +37,5 @@
    "what": "خلّص مهمة #256، ينتظر الرد"
   }
  },
- "updated": "2026-12-28T10:15:07Z"
+ "updated": "2026-12-28T20:54:39Z"
 }
