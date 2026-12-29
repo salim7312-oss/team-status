@@ -1,19 +1,18 @@
 {
  "people": {
   "dot": {
-   "last": "2026-12-29T10:54:48Z",
+   "last": "2026-12-29T17:57:46Z",
    "what": "كتب في #65"
   },
   "fahd": {
-   "last": "2026-12-29T11:30:53Z",
+   "last": "2026-12-29T19:00:35Z",
    "running": true,
    "state": "work",
-   "what": "يشغّل office-watcher"
+   "what": "يشغّل team-status"
   },
   "khalid": {
-   "last": "2026-12-28T18:49:17Z",
-   "state": "wait",
-   "what": "رفع على فرع fahd-custody-owner"
+   "last": "2026-12-29T19:00:32Z",
+   "what": "كتب في #608"
   },
   "layan": {
    "last": "2026-12-03T12:35:21Z",
@@ -27,17 +26,7 @@
    "last": "2026-12-29T08:42:45Z",
    "state": "work",
    "what": "كتب في #65"
-  },
-  "saleem": {
-   "last": "2026-12-29T11:31:41Z",
-   "state": "wait",
-   "what": "عنده قرارات تنتظره"
-  },
-  "sara": {
-   "last": "2026-12-05T18:45:40Z",
-   "state": "wait",
-   "what": "خلّص مهمة #256، ينتظر الرد"
   }
  },
- "updated": "2026-12-29T11:31:46Z"
+ "updated": "2026-12-29T19:02:01Z"
 }
