@@ -1,14 +1,18 @@
 {
  "people": {
+  "dot": {
+   "last": "2027-01-02T07:03:42Z",
+   "what": "كتب في #65"
+  },
   "fahd": {
-   "last": "2027-01-02T05:57:07Z",
+   "last": "2027-01-02T13:14:18Z",
    "running": true,
    "state": "work",
    "what": "يشغّل office-watcher"
   },
   "khalid": {
-   "last": "2027-01-01T19:25:22Z",
-   "what": "كتب في #661"
+   "last": "2027-01-02T11:11:19Z",
+   "what": "كتب في #665"
   },
   "layan": {
    "last": "2026-12-03T12:35:21Z",
@@ -24,5 +28,5 @@
    "what": "رفع على فرع claude/tender-gates-htmqfo"
   }
  },
- "updated": "2027-01-02T05:58:40Z"
+ "updated": "2027-01-02T13:16:44Z"
 }
